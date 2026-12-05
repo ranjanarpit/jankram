@@ -40,6 +40,11 @@ npm run dev:client     # web app on http://localhost:5173
 
 Open http://localhost:5173.
 
+### For a quick visit
+Login as Staff-
+Email: staff1@jankram.gov.in
+Password: staff123
+
 ### Try the whole flow
 1. Open the home page and **book a token** (any 10-digit mobile starting 6-9).
 2. In another window sign in as `staff1@jankram.gov.in` -> **Call next token**. Your tracking page flips to "It is your turn" instantly.
