@@ -1,0 +1,29 @@
+# Render Blueprint for JanKram - one web service: the Express API + Socket.IO, which also serves the built React app.
+services:
+  - type: web
+    name: jankram
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: 1
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: APP_TZ_OFFSET
+        value: "+05:30"
+      - key: JWT_SECRET
+        generateValue: true
+      # Set these in the Render dashboard (never commit them):
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false # your Render URL, e.g. https://jankram.onrender.com
+      - key: PUBLIC_URL
+        sync: false # same Render URL

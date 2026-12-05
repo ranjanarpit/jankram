@@ -1,0 +1,14 @@
+{
+  "name": "dqms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JanKram - Digital Queue Management System for Government Offices (React + Express + MongoDB + Socket.IO)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed:demo",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  }
+}
