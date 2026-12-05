@@ -40,15 +40,6 @@ npm run dev:client     # web app on http://localhost:5173
 
 Open http://localhost:5173.
 
-**Demo accounts** (created by the seed; change before any real use)
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@jankram.gov.in` | `Admin@123` |
-| Counter operator | `staff1@jankram.gov.in` ... `staff7@jankram.gov.in` | `Staff@123` |
-
-Tip: set `SEED_ON_START=true` in `server/.env` to seed automatically when the database is empty.
-
 ### Try the whole flow
 1. Open the home page and **book a token** (any 10-digit mobile starting 6-9).
 2. In another window sign in as `staff1@jankram.gov.in` -> **Call next token**. Your tracking page flips to "It is your turn" instantly.
