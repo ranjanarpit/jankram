@@ -117,6 +117,7 @@ router.use(
     Model: User,
     fields: ['name', 'email', 'role', 'office', 'counter', 'active'],
     filters: ['office', 'role'],
+    scope: { role: { $ne: 'owner' } }, // the owner account is invisible to admins and cannot be edited by them
     populate: [
       { path: 'office', select: 'name code' },
       { path: 'counter', select: 'name' },
@@ -129,7 +130,13 @@ router.use(
         if (password.length < 8) throw new HttpError(400, 'The password must be at least 8 characters long.');
         data.passwordHash = await User.hashPassword(password);
       }
+      // New password or email on an existing account: end that user's current sessions.
+      if (existing && (password || (data.email && data.email !== existing.email))) {
+        data.tokenVersion = (existing.tokenVersion || 0) + 1;
+        data.credentialsChangedAt = new Date();
+      }
       const role = data.role ?? existing?.role ?? 'staff';
+      if (!['admin', 'staff'].includes(role)) throw new HttpError(400, 'Choose a role: admin or staff.');
       if (role === 'admin') {
         data.office = null;
         data.counter = null;

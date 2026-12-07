@@ -12,6 +12,7 @@ import AdminOverview from './pages/admin/Overview.jsx';
 import Setup from './pages/admin/Setup.jsx';
 import StaffUsers from './pages/admin/StaffUsers.jsx';
 import Reports from './pages/admin/Reports.jsx';
+import OwnerCredentials from './pages/owner/Credentials.jsx';
 
 export default function App() {
   return (
@@ -49,6 +50,15 @@ export default function App() {
           <Route path="staff" element={<StaffUsers />} />
           <Route path="reports" element={<Reports />} />
         </Route>
+        
+        <Route
+          path="owner"
+          element={
+            <RequireRole role="owner">
+              <OwnerCredentials />
+            </RequireRole>
+          }
+        />
 
         <Route path="*" element={<NotFound />} />
       </Route>

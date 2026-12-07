@@ -11,7 +11,8 @@
     "seed": "node src/seed.js",
     "seed:demo": "node src/seed.js --demo",
     "check": "node --check src/index.js",
-    "test:sms": "node src/scripts/test-sms.js"
+    "test:sms": "node src/scripts/test-sms.js",
+    "owner:create": "node src/scripts/create-owner.js"
   },
   "engines": {
     "node": ">=18"

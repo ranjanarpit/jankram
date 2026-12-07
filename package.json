@@ -9,6 +9,7 @@
     "dev:client": "npm --prefix client run dev",
     "seed": "npm --prefix server run seed:demo",
     "build": "npm --prefix client run build",
-    "start": "npm --prefix server start"
+    "start": "npm --prefix server start",
+    "owner:create": "npm --prefix server run owner:create --"
   }
 }

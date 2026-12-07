@@ -13,10 +13,13 @@ const userSchema = new mongoose.Schema(
       match: [/^[a-z0-9._%+-]+@jankram\.gov\.in$/, 'Email must be in the format name@jankram.gov.in'],
     },
     passwordHash: { type: String, required: true, select: false },
-    role: { type: String, enum: ['admin', 'staff'], required: true, default: 'staff' },
+    // 'owner' is a hidden recovery account: it can only reset other users' credentials (see routes/owner.js).
+    role: { type: String, enum: ['owner', 'admin', 'staff'], required: true, default: 'staff' },
     office: { type: mongoose.Schema.Types.ObjectId, ref: 'Office', default: null },
     counter: { type: mongoose.Schema.Types.ObjectId, ref: 'Counter', default: null },
     active: { type: Boolean, default: true },
+    tokenVersion: { type: Number, default: 0 },
+    credentialsChangedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

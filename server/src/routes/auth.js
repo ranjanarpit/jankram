@@ -90,8 +90,10 @@ router.post(
     const user = await User.findById(req.user._id).select('+passwordHash');
     if (!(await user.verifyPassword(current))) throw new HttpError(401, 'Your current password is incorrect.');
     user.passwordHash = await User.hashPassword(next);
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
+    user.credentialsChangedAt = new Date();
     await user.save();
-    res.json({ ok: true });
+    res.json({ ok: true, token: signToken(user) });
   })
 );
 

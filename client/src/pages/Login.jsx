@@ -15,7 +15,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const home = (u) => (u.role === 'admin' ? '/admin' : '/staff');
+  const home = (u) => (u.role === 'owner' ? '/owner' : u.role === 'admin' ? '/admin' : '/staff');
   if (user) return <Navigate to={home(user)} replace />;
 
   const submit = async (e) => {

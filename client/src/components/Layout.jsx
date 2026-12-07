@@ -72,18 +72,27 @@ function Header() {
         </button>
 
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-          <NavLink to="/book">
-            <Icon name="ticket" size={17} /> Book token
-          </NavLink>
-          <NavLink to="/track">
-            <Icon name="search" size={17} /> Track token
-          </NavLink>
-          <NavLink to="/board">
-            <Icon name="monitor" size={17} /> Queue display
-          </NavLink>
+          {user?.role !== 'owner' && (
+            <>
+              <NavLink to="/" end>
+                Home
+              </NavLink>
+              <NavLink to="/book">
+                <Icon name="ticket" size={17} /> Book token
+              </NavLink>
+              <NavLink to="/track">
+                <Icon name="search" size={17} /> Track token
+              </NavLink>
+              <NavLink to="/board">
+                <Icon name="monitor" size={17} /> Queue display
+              </NavLink>
+            </>
+          )}
+          {user?.role === 'owner' && (
+            <NavLink to="/owner">
+              <Icon name="shield" size={17} /> Credential recovery
+            </NavLink>
+          )}
           {user?.role === 'staff' && (
             <NavLink to="/staff">
               <Icon name="megaphone" size={17} /> Counter console
@@ -147,13 +156,13 @@ export function SiteShell() {
     </div>
   );
 }
-
+export const homeFor = (role) => (role === 'owner' ? '/owner' : role === 'admin' ? '/admin' : '/staff');
 /** Route guard: sends visitors to the login page, and signed-in users to their own area. */
 export function RequireRole({ role, children }) {
   const { user, loading } = useAuth();
   const location = useLocation();
   if (loading) return <Spinner label="Checking your session..." />;
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  if (user.role !== role) return <Navigate to={user.role === 'admin' ? '/admin' : '/staff'} replace />;
+  if (user.role !== role) return <Navigate to={homeFor(user.role)} replace />;
   return children;
 }

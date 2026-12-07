@@ -14,6 +14,7 @@ import authRoutes from './routes/auth.js';
 import publicRoutes from './routes/public.js';
 import staffRoutes from './routes/staff.js';
 import adminRoutes from './routes/admin.js';
+import ownerRoutes from './routes/owner.js';
 import { closeRealtime, initRealtime } from './services/realtime.js';
 import { sweepExpired } from './services/queueService.js';
 import User from './models/User.js';
@@ -75,6 +76,7 @@ export function createApp() {
   app.use('/api/public', publicRoutes);
   app.use('/api/staff', staffRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/owner', ownerRoutes);
   app.use('/api', notFound);
 
   // Serve the built React app when present (single-container / production deployment)
