@@ -4,6 +4,9 @@ Book a token online, watch your place in the queue update live, and get notified
 Built with **React (Vite) + Node.js/Express + MongoDB + Socket.IO**, in an Indian-government look
 (tricolour accents, Ashoka-blue navy, Devanagari labels) with a modern, accessible UI.
 
+## Live Demo: 
+http://3.26.59.93/
+
 ## What is included
 
 | Area | Features |
@@ -39,11 +42,6 @@ npm run dev:client     # web app on http://localhost:5173
 ```
 
 Open http://localhost:5173.
-
-### For a quick visit
-Login as Staff-
-Email: staff1@jankram.gov.in
-Password: staff123
 
 ### Try the whole flow
 1. Open the home page and **book a token** (any 10-digit mobile starting 6-9).
